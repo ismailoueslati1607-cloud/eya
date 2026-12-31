@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Dancing+Script:wght@600;700&display=swap');
+:root{--cream:#fff7f1;--blush:#ffdbe4;--pink:#ffadc6;--rose:#d9527d;--wine:#7b2042;--script:'Dancing Script',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:50px 18px 70px;text-align:center;overflow-x:hidden;color:var(--wine);font:500 1.25rem/1.5 'Cormorant Garamond',Georgia,serif;background:radial-gradient(circle at 12% 15%,#fff 0,transparent 35%),radial-gradient(circle at 88% 80%,#f6c4e3 0,transparent 45%),linear-gradient(150deg,var(--cream),var(--blush),#ffc4d6) fixed;animation:fade .8s}
+body::before,body::after{position:fixed;font-size:2.4rem;pointer-events:none;animation:sway 4s ease-in-out infinite}
+body::before{content:'🌹';left:8px;bottom:8px}
+body::after{content:'🎀';right:8px;top:8px}
+h1,h2{font-family:var(--script);line-height:1.2;text-shadow:0 0 18px #fff;max-width:14em}
+h1{font-size:clamp(2.2rem,8vw,3.6rem)}
+.card{background:#fff9;border:2px dashed var(--pink);border-radius:28px;box-shadow:0 15px 40px #d9527d30}
+.btn{font:700 1.4rem var(--script);color:#fff;background:linear-gradient(135deg,#f57fa4,var(--rose));border:3px solid #fff;border-radius:50px;padding:11px 32px;text-decoration:none;cursor:pointer;animation:glowbtn 2.4s infinite;transition:transform .3s;position:relative;z-index:2}
+.btn:hover{transform:translateY(-4px) scale(1.06)}
+.back{color:inherit;font-style:italic;position:relative;z-index:2}
+.up{animation:up 1s var(--d,0s) backwards}
+.later{visibility:hidden}
+.later.show{visibility:visible;animation:up 1s var(--d,0s) backwards}
+.bow{font-size:3.6rem;animation:sway 3s ease-in-out infinite}
+.bob{font-size:3rem;animation:bob 4s ease-in-out infinite}
+.bob b{font-size:5.5rem}
+.count{display:flex;gap:10px}
+.count div{width:min(20vw,100px);padding:12px 0;font-size:1rem}
+.count b{display:block;font-size:2.3rem}
+
+/* envelope */
+.env{position:relative;width:min(300px,86vw);height:200px;margin-top:120px;border:0;background:none;perspective:900px;cursor:pointer;animation:bob 3.5s ease-in-out infinite;filter:drop-shadow(0 18px 18px #7b204240)}
+.env i{position:absolute;inset:0;border-radius:12px;font-style:normal}
+.env .rear{background:#e87b9e;z-index:1}
+.env .note{inset:14px 18px 20px;background:var(--cream);z-index:2;padding-top:18px;font:700 1.7rem/1.4 var(--script);color:var(--wine);transition:transform 1s .8s}
+.env .front{z-index:3;background:linear-gradient(#ffc0d3,#ff9dba);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env .flap{bottom:40%;z-index:4;background:#ff8cae;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s,z-index 0s .4s}
+.env .seal{inset:88px 0 auto;z-index:5;font-size:2.6rem;color:var(--wine);transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .note{transform:translateY(-130px)}
+.env.open .seal{opacity:0}
+
+/* letter */
+.letter{max-width:620px;width:100%;position:relative;text-align:left;padding:34px 28px;border-radius:14px;font:600 1.4rem/34px var(--script);background:repeating-linear-gradient(#fff0f4 0 33px,#f6c2d2 33px 34px);box-shadow:0 20px 45px #7b204235;transform:rotate(-.7deg);animation:unfold 1.4s backwards}
+.letter p{margin-bottom:34px}
+.letter::after{content:'🌹🌷';position:absolute;right:8px;bottom:-14px;font-size:2.4rem}
+
+/* polaroids */
+.gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:34px;max-width:860px}
+.pol{position:relative;width:240px;background:#fff;padding:12px 12px 8px;box-shadow:0 12px 26px #7b204235;opacity:0;transform:translateY(60px) scale(.8);transition:.7s cubic-bezier(.2,1.4,.4,1)}
+.pol::before{content:'';position:absolute;top:-11px;left:33%;width:34%;height:23px;background:#ffadc6bb;transform:rotate(-4deg);z-index:1}
+.pol.show{opacity:1;transform:rotate(var(--r))}
+.pol.show:hover{transform:scale(1.08);z-index:2}
+.photo{position:relative;height:230px;display:grid;place-items:center;font-size:4rem;background:linear-gradient(135deg,var(--blush),var(--pink))}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+figcaption{font:600 1.3rem var(--script);padding-top:8px}
+
+/* music */
+.player{width:min(360px,100%);padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.vinyl{width:210px;height:210px;border-radius:50%;display:grid;place-items:center;font-size:2.4rem;background:radial-gradient(circle,var(--pink) 0 24%,transparent 25%),repeating-radial-gradient(#2b1420 0 3px,#4d2534 4px 5px);box-shadow:0 0 30px var(--pink);animation:spin 4s linear infinite paused}
+.playing .vinyl{animation-play-state:running}
+.eq{display:flex;gap:4px;height:42px}
+.eq i{width:6px;background:var(--rose);border-radius:4px;transform-origin:bottom;transform:scaleY(.15)}
+.playing .eq i{animation:eq .8s var(--d) ease-in-out infinite alternate}
+input[type=range]{width:100%;accent-color:var(--rose)}
+label{width:100%;display:flex;gap:10px}
+
+/* night */
+.night{color:#ffe9f1;background:linear-gradient(#130a2c,#38164a 60%,#8a386a) fixed}
+.night h1{text-shadow:0 0 22px #ff8fb8}
+.night p{max-width:32em}
+.moon{width:95px;height:95px;border-radius:50%;box-shadow:inset -26px 8px 0 #fff3c4;filter:drop-shadow(0 0 16px #fff3c4);animation:bob 6s ease-in-out infinite}
+.star{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 7px #fff;animation:blink 2.6s var(--d) infinite;pointer-events:none}
+.shape{position:relative;width:300px;height:270px;flex:none}
+.shape i{position:absolute;font-style:normal;color:#ff8fb8;animation:pop .6s var(--d) backwards,glow 1.8s var(--d) infinite}
+.shape b{position:absolute;inset:95px 0 auto;font:700 2rem var(--script)}
+
+/* effects */
+.fx,.spark,.boom{position:fixed;pointer-events:none;color:var(--rose)}
+.fx{bottom:-40px;z-index:0;opacity:.55;animation:float linear forwards}
+.spark{color:#fff;text-shadow:0 0 10px #ff5f98;animation:twinkle 2s forwards}
+.boom{left:50%;top:50%;z-index:50;font-size:1.9rem;animation:boom 1.5s ease-out forwards}
+.veil{position:fixed;inset:0;z-index:99;display:grid;place-items:center;font-size:8rem;color:#fff;background:radial-gradient(#ffe6ee,#ff96b5);pointer-events:none;clip-path:circle(0);transition:clip-path .7s ease-in-out}
+.veil.on{clip-path:circle(100%)}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+@keyframes unfold{from{opacity:0;transform:perspective(900px) translateY(60px) rotateX(65deg)}}
+@keyframes sway{50%{transform:rotate(12deg) scale(1.1)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+@keyframes glowbtn{0%,100%{box-shadow:0 6px 16px #d9527d55}50%{box-shadow:0 6px 34px #ff6f9f}}
+@keyframes float{to{transform:translate(var(--x),-115vh) rotate(var(--r))}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1.4) rotate(90deg)}}
+@keyframes boom{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+@keyframes blink{50%{opacity:.15}}
+@keyframes pop{from{opacity:0;transform:scale(0)}}
+@keyframes glow{50%{text-shadow:0 0 24px #fff}}
